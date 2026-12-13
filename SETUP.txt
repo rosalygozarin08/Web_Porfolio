@@ -1,0 +1,8 @@
+FIREBASE CONTACT SETUP
+1. Web configuration is already installed for my-portfolio-9576f. No code editing required.
+2. Create Cloud Firestore in production mode. Use a new project; the supplied rules deny all other client access.
+3. Enable Blaze billing. Install Firebase extension Trigger Email from Firestore (firebase/firestore-send-email). Set email collection to mail and configure an authorized SMTP provider and verified sender. The destination is fixed in functions/index.js. Do not put SMTP credentials in frontend files.
+4. In terminal in My_Porfolio: npm install -g firebase-tools; firebase login; firebase use --add (select your project); cd functions; npm install; cd ..; firebase deploy --only firestore:rules,functions
+5. Open site with VS Code Live Server or python -m http.server 8000. Submit a test message. Check contacts and mail collections and email inbox/spam. The form confirms database receipt, not email delivery. Check mail delivery status for errors.
+6. Before public launch add abuse protection (Firebase App Check with enforcement, rate limiting or a protected server endpoint), monitor billing and add a privacy notice. Public submissions are currently permitted and can be abused. No automatic reply to visitor is configured; owner receives notification and can reply to visitor.
+Web configuration supplied by owner. Firestore creation, rules deployment, email extension, SMTP and end-to-end testing remain pending.
